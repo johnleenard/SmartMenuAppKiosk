@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartMenu Kiosk</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div id="welcome-screen" class="screen">
+    <div class="welcome-content">
+        <div class="logo-large">Welcome to<span> PPZZA</span></div>
+        <h2>Hello, Have you eaten yet? 👋</h2>
+        <p>Grab a slice, build your perfect meal, and enjoy fresh pizza made just for you!</p>
+        
+        <button class="btn-start" onclick="showDashboard()">
+            Tap to Start Ordering
+            <i data-lucide="arrow-right"></i>
+        </button>
+
+        <div class="service-types">
+            Dine-in • Takeout • Customize Everything
+        </div>
+    </div>
+</div>
+
+<div id="main-dashboard" class="screen hidden">
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="logo-small">PP<span>ZZA</span></div>
+            <nav></nav>
+            <div class="sidebar-footer">
+                <button class="btn-cancel" onclick="showWelcome()">Cancel</button>
+            </div>
+        </aside>
+
+        <main class="menu-container">
+            <header class="top-bar">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search delicious food...">
+                </div>
+
+                <div class="category-buttons">
+                    <button onclick="filterCategory('All')">All</button>
+                    <button onclick="filterCategory('Pizza')">Pizza</button>
+                    <button onclick="filterCategory('Burgers')">Burgers</button>
+                    <button onclick="filterCategory('Drinks')">Drinks</button>
+                </div>
+            </header>
+            
+            <h2 id="category-title">All Items</h2>
+            <div class="product-grid" id="product-grid"></div>
+        </main>
+
+        <section class="order-sidebar">
+            <h3>Your Order</h3>
+            <div class="order-items" id="cart-items">
+                <div class="empty-cart">Your cart is empty</div>
+            </div>
+            <div class="order-footer">
+                <div class="total-row">
+                    <span>Total</span>
+                    <span id="total-price">₱0.00</span>
+                </div>
+                <button class="btn-checkout" onclick="checkout()">Checkout Order</button>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
